@@ -1,0 +1,204 @@
+<!DOCTYPE html> 
+<html lang=»ru»> 
+<head> 
+    <meta charset=»UTF-8»> 
+    <meta name=»viewport» content=»width=device-width, initial-scale=1.0»> 
+    <title>IRON FUEL — Оплата заказа</title> 
+    <link rel=»stylesheet» href=»style.css»> 
+</head> 
+<body> 
+    <header> 
+        <a href=»index.html» class=»logo»>IRON<span>FUEL</span></a> 
+        <nav> 
+            <a href=»index.html»>Главная</a> 
+            <a href=»catalog.html»>Каталог</a> 
+            <a href=»cart.html»>Корзина</a> 
+            <a href=»checkout.html» class=»active»>Оплата</a> 
+            <a href=»account.html»>Кабинет</a> 
+        </nav> 
+        <div class=»header-actions»> 
+            <a href=»account.html» class=»btn btn-outline» id=»authNavBtn»>Войти по 
+телефону</a> 
+            <a href=»cart.html» class=»btn»>Корзина <span class=»cart-badge» 
+id=»cartCount»>0</span></a> 
+        </div> 
+    </header> 
+ 
+    <div class=»page-header»> 
+        <div class=»page-header-inner»> 
+            <h1>Оформление и оплата</h1> 
+            <p>Оплатите заказ переводом на карту или перейдите напрямую в ваш банк</p> 
+        </div> 
+    </div> 
+ 
+    <main class=»container»> 
+        <div id=»notLoggedAlert» class=»panel-card» style=»margin-bottom: 24px; border
+color: var(--accent); display: none;»> 
+            <h3 style=»margin-bottom: 6px;»>Требуется вход в аккаунт</h3> 
+            <p style=»margin-bottom: 14px;»>Войдите по номеру телефона, чтобы заказ 
+сохранился в вашем личном кабинете.</p> 
+            <a href=»account.html» class=»btn»>Войти по телефону</a> 
+        </div> 
+ 
+        <div class=»two-col-layout»> 
+            <div class=»panel-card»> 
+                <h3 style=»color: #ffffff; margin-bottom: 16px;»>1. Данные получателя</h3> 
+                <div class=»form-group»> 
+                    <label>Телефон покупателя</label> 
+                    <input type=»text» id=»buyerPhone» class=»form-control» readonly> 
+                </div> 
+                <div class=»form-group»> 
+                    <label>Город и адрес пункта выдачи (СДЭК / Почта России)</label> 
+                    <input type=»text» id=»deliveryAddress» class=»form-control» placeholder=»г. 
+Иркутск, ул. Ленина, 15, ПВЗ СДЭК»> 
+                </div> 
+ 
+                <h3 style=»color: #ffffff; margin: 24px 0 12px;»>2. Способ оплаты</h3> 
+                <div class=»payment-methods»> 
+                    <div class=»pay-option selected» id=»optCard» onclick=»selectPay('card')»> 
+                        <strong>Перевод по номеру карты</strong> 
+                        <p style=»font-size: 13px; color: var(--text-muted); margin-top: 
+4px;»>Скопируйте номер карты и переведите точную сумму заказа:</p> 
+                        <div class=»card-copy-box»> 
+                            <span class=»card-number»>2200 1539 9669 9816</span> 
+                            <button type=»button» class=»btn» style=»padding: 8px 14px; font-size: 
+12px;» onclick=»copyCard(event)»>Копировать номер</button> 
+                        </div> 
+                    </div> 
+ 
+                    <div class=»pay-option» id=»optBank» onclick=»selectPay('bank')»> 
+                        <strong>Перейти в свой банк для оплаты</strong> 
+                        <p style=»font-size: 13px; color: var(--text-muted); margin-top: 4px;»>Нажмите 
+на ваш банк, чтобы открыть веб-банк или приложение:</p> 
+                        <div class=»bank-links»> 
+                            <a href=»https://online.sberbank.ru/» target=»_blank» rel=»noopener 
+noreferrer» class=»bank-btn bank-sber» onclick=»event.stopPropagation()»>СберБанк 
+Онлайн</a> 
+                            <a href=»https://www.tbank.ru/mybank/» target=»_blank» rel=»noopener 
+noreferrer» class=»bank-btn bank-tbank» onclick=»event.stopPropagation()»>Т-Банк 
+(Тинькофф)</a> 
+                            <a href=»https://web.alfabank.ru/» target=»_blank» rel=»noopener noreferrer» 
+class=»bank-btn bank-alfa» onclick=»event.stopPropagation()»>Альфа-Банк</a> 
+                            <a href=»https://online.vtb.ru/» target=»_blank» rel=»noopener noreferrer» 
+class=»bank-btn bank-vtb» onclick=»event.stopPropagation()»>ВТБ Онлайн</a> 
+                        </div> 
+                    </div> 
+                </div> 
+ 
+                <button class=»btn btn-success» style=»width: 100%; padding: 15px; font-size: 
+16px;» onclick=»submitOrder()»>Я оплатил заказ</button> 
+            </div> 
+ 
+            <div class=»panel-card»> 
+                <h3 style=»color: #ffffff; margin-bottom: 16px;»>Состав заказа</h3> 
+                <div id=»checkoutItems» style=»margin-bottom: 16px;»></div> 
+                <div style=»display: flex; justify-content: space-between; font-size: 22px; font
+weight: 800; padding-top: 14px; border-top: 1px solid var(--border);»> 
+                    <span>Итого:</span> 
+                    <span id=»checkoutTotal» style=»color: var(--accent);»>0 ₽</span> 
+                </div> 
+            </div> 
+        </div> 
+    </main> 
+ 
+    <footer> 
+        <p><strong>IRON FUEL — Интернет-магазин спортивного питания</strong></p> 
+        <p style=»margin-top: 6px;»>© 2026 IRON FUEL. Все права защищены.</p> 
+    </footer> 
+ 
+    <script src=»app.js»></script> 
+    <script> 
+        Function selectPay(type) { 
+            Document.getElementById('optCard').classList.toggle('selected', type === 'card'); 
+            Document.getElementById('optBank').classList.toggle('selected', type === 'bank'); 
+        } 
+ 
+        Function copyCard€ { 
+            e.stopPropagation(); 
+            navigator.clipboard.writeText('2200153996699816'); 
+            showToast('Номер карты 2200153996699816 скопирован'); 
+        } 
+ 
+        Function initCheckout() { 
+            Const user = getCurrentUser(); 
+            Const cart = getCart(); 
+ 
+            If (!user) { 
+                Document.getElementById('notLoggedAlert').style.display = 'block'; 
+                Document.getElementById('buyerPhone').value = 'Не выполнен вход'; 
+            } else { 
+                Document.getElementById('buyerPhone').value = user.phone; 
+            } 
+ 
+            If (cart.length === 0) { 
+                Document.getElementById('checkoutItems').innerHTML = '<p style=»color: var(-
+text-muted);»>Корзина пуста. <a href=»catalog.html» style=»color: var(-
+accent);»>Перейти в каталог</a></p>'; 
+                Return; 
+            } 
+ 
+            Let total = 0; 
+            Document.getElementById('checkoutItems').innerHTML = cart.map(item => { 
+                Total += item.price * item.qty; 
+                Return ` 
+                    <div style=»display: flex; justify-content: space-between; padding: 8px 0; border
+bottom: 1px solid var(--border); font-size: 14px;»> 
+                        <span>${item.title} × ${item.qty}</span> 
+                        <strong>${(item.price * item.qty).toLocaleString('ru-RU')} ₽</strong> 
+                    </div> 
+                `; 
+            }).join(''); 
+ 
+            Document.getElementById('checkoutTotal').innerText = total.toLocaleString('ru-RU') + 
+' ₽'; 
+        } 
+ 
+        Function submitOrder() { 
+            Const user = getCurrentUser(); 
+            If (!user) { 
+                Alert('Сначала войдите в аккаунт по номеру телефона'); 
+                Window.location.href = 'account.html'; 
+                Return; 
+            } 
+ 
+            Const cart = getCart(); 
+            If (cart.length === 0) { 
+                Alert('Ваша корзина пуста'); 
+                Return; 
+            } 
+ 
+            Const address = document.getElementById('deliveryAddress').value.trim(); 
+            If (!address) { 
+                Alert('Укажите город и адрес доставки'); 
+                Return; 
+            } 
+ 
+            Const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0); 
+            Const order = { 
+                Id: Math.floor(100000 + Math.random() * 900000), 
+                Date: new Date().toLocaleDateString('ru-RU'), 
+                Total: total, 
+                Address: address, 
+                itemsCount: cart.reduce((s, i) => s + i.qty, 0), 
+                status: 'Ожидает проверки перевода' 
+            }; 
+ 
+            User.orders.unshift(order); 
+            localStorage.setItem('ironfuel_user', JSON.stringify(user)); 
+ 
+            const users = JSON.parse(localStorage.getItem('ironfuel_users')) || {}; 
+            users[user.phone] = user; 
+            localStorage.setItem('ironfuel_users', JSON.stringify(users)); 
+ 
+            saveCart([]); 
+            alert(`Заказ №${order.id} успешно оформлен! Вы можете отслеживать его в 
+личном кабинете.`); 
+            window.location.href = 'account.html'; 
+        } 
+ 
+        initCheckout(); 
+    </script> 
+</body> 
+</html> 
+ 
+ 
