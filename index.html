@@ -1,0 +1,105 @@
+<!DOCTYPE html> 
+<html lang="ru"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>IRON FUEL — Главная</title> 
+    <link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+    <header> 
+        <a href="index.html" class="logo">IRON<span>FUEL</span></a> 
+        <nav> 
+            <a href="index.html" class="active">Главная</a> 
+            <a href="catalog.html">Каталог</a> 
+            <a href="cart.html">Корзина</a> 
+            <a href="checkout.html">Оплата</a> 
+            <a href="account.html">Кабинет</a> 
+        </nav> 
+        <div class="header-actions"> 
+            <a href="account.html" class="btn btn-outline" id="authNavBtn">Войти по 
+телефону</a> 
+            <a href="cart.html" class="btn">Корзина <span class="cart-badge" 
+id="cartCount">0</span></a> 
+        </div> 
+    </header> 
+ 
+    <main> 
+        <section class="hero"> 
+            <div class="hero-inner"> 
+                <span class="hero-badge">Сертифицированное спортивное питание</span> 
+                <h1>Сила, выносливость и чистый прогресс</h1> 
+                <p>Сывороточные протеины, гейнеры, креатин моногидрат, аминокислоты, 
+предтренировочные комплексы и витамины с доставкой по России.</p> 
+                <div class="hero-buttons"> 
+                    <a href="catalog.html" class="btn" style="padding: 14px 28px; font-size: 
+15px;">Открыть каталог</a> 
+                    <a href="account.html" class="btn btn-outline" style="padding: 14px 24px; font
+size: 15px;">Войти по телефону</a> 
+                </div> 
+                <div class="hero-stats"> 
+                    <div class="stat-box"> 
+                        <strong>12 позиций</strong> 
+                        <span>В наличии на складе</span> 
+                    </div> 
+                    <div class="stat-box"> 
+                        <strong>24–48 ч</strong> 
+                        <span>Сборка и отправка</span> 
+                    </div> 
+                    <div class="stat-box"> 
+                        <strong>4 банка</strong> 
+                        <span>Мгновенный переход к оплате</span> 
+                    </div> 
+                </div> 
+            </div> 
+        </section> 
+ 
+        <section class="container"> 
+            <div style="display: flex; justify-content: space-between; align-items: center; margin
+bottom: 26px; flex-wrap: wrap; gap: 12px;"> 
+                <div> 
+                    <h2 style="font-size: 30px; font-weight: 800;">Популярные товары</h2> 
+                    <p style="color: var(--text-muted); font-size: 14px;">Выбор покупателей для 
+роста силовых показателей и восстановления</p> 
+                </div> 
+                <a href="catalog.html" class="btn btn-outline">Смотреть весь каталог →</a> 
+            </div> 
+            <div class="products-grid" id="featuredGrid"></div> 
+        </section> 
+ 
+        <section class="container" style="padding-top: 10px;"> 
+            <div class="grid-3"> 
+                <div class="panel-card"> 
+                    <h3>Многостраничная структура</h3> 
+                    <p>Отдельные разделы каталога, корзины, оформления оплаты и личного 
+кабинета с сохранением данных между страницами.</p> 
+                </div> 
+                <div class="panel-card"> 
+                    <h3>Аккаунт по номеру телефона</h3> 
+                    <p>Быстрый вход по телефону с сохранением истории ваших покупок и 
+адресов доставки.</p> 
+                </div> 
+                <div class="panel-card"> 
+                    <h3>Оплата на карту или в банке</h3> 
+                    <p>Копирование карты 2200 1539 9669 9816 в один клик или прямой переход 
+в СберБанк, Т-Банк, Альфа-Банк и ВТБ.</p> 
+                </div> 
+            </div> 
+        </section> 
+    </main> 
+ 
+    <footer> 
+        <p><strong>IRON FUEL — Интернет-магазин спортивного питания</strong></p> 
+        <p style="margin-top: 6px;">© 2026 IRON FUEL. Все товары являются 
+сертифицированным спортивным питанием.</p> 
+    </footer> 
+ 
+    <script src="app.js"></script> 
+    <script> 
+        document.getElementById('featuredGrid').innerHTML = PRODUCTS 
+            .filter(p => p.featured) 
+            .map(productCardHTML) 
+            .join(''); 
+    </script> 
+</body> 
+</html> 
