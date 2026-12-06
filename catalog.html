@@ -1,0 +1,105 @@
+<!DOCTYPE html> 
+<html lang=»ru»> 
+<head> 
+    <meta charset=»UTF-8»> 
+    <meta name=»viewport» content=»width=device-width, initial-scale=1.0»> 
+    <title>IRON FUEL — Каталог спортивного питания</title> 
+    <link rel=»stylesheet» href=»style.css»> 
+</head> 
+<body> 
+    <header> 
+        <a href=»index.html» class=»logo»>IRON<span>FUEL</span></a> 
+        <nav> 
+            <a href=»index.html»>Главная</a> 
+            <a href=»catalog.html» class=»active»>Каталог</a> 
+            <a href=»cart.html»>Корзина</a> 
+            <a href=»checkout.html»>Оплата</a> 
+            <a href=»account.html»>Кабинет</a> 
+        </nav> 
+        <div class=»header-actions»> 
+            <a href=»account.html» class=»btn btn-outline» id=»authNavBtn»>Войти по 
+телефону</a> 
+            <a href=»cart.html» class=»btn»>Корзина <span class=»cart-badge» 
+id=»cartCount»>0</span></a> 
+        </div> 
+    </header> 
+ 
+    <div class=»page-header»> 
+        <div class=»page-header-inner»> 
+            <h1>Каталог спортивного питания</h1> 
+            <p>Фильтруйте по категориям, ищите по названию или сортируйте по цене</p> 
+        </div> 
+    </div> 
+ 
+    <main class=»container»> 
+        <div class=»toolbar»> 
+            <div class=»categories»> 
+                <button class=»cat-btn active» onclick=»setCategory('all', this)»>Все (12)</button> 
+                <button class=»cat-btn» onclick=»setCategory('protein', this)»>Протеин и 
+гейнер</button> 
+                <button class=»cat-btn» onclick=»setCategory('creatine', this)»>Креатин</button> 
+                <button class=»cat-btn» onclick=»setCategory('amino', 
+this)»>Аминокислоты</button> 
+                <button class=»cat-btn» onclick=»setCategory('preworkout', this)»>Предтрены и 
+изотоники</button> 
+                <button class=»cat-btn» onclick=»setCategory('vitamins', 
+this)»>Витамины</button> 
+            </div> 
+            <div class=»filter-inputs»> 
+                <input type=»text» id=»searchInput» class=»form-control» style=»width: 220px;» 
+placeholder=»Поиск товара…» oninput=»renderCatalog()»> 
+                <select id=»sortSelect» class=»form-control» style=»width: 190px;» 
+onchange=»renderCatalog()»> 
+                    <option value=»default»>По популярности</option> 
+                    <option value=»asc»>Сначала дешевле</option> 
+                    <option value=»desc»>Сначала дороже</option> 
+                </select> 
+            </div> 
+        </div> 
+ 
+        <div class=»products-grid» id=»catalogGrid»></div> 
+    </main> 
+ 
+    <footer> 
+        <p><strong>IRON FUEL — Интернет-магазин спортивного питания</strong></p> 
+        <p style=»margin-top: 6px;»>© 2026 IRON FUEL. Все права защищены.</p> 
+    </footer> 
+ 
+    <script src=»app.js»></script> 
+    <script> 
+        Let activeCategory = 'all'; 
+ 
+        Function setCategory(cat, btn) { 
+            activeCategory = cat; 
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active')); 
+            btn.classList.add('active'); 
+            renderCatalog(); 
+        } 
+ 
+        Function renderCatalog() { 
+            Const query = document.getElementById('searchInput').value.trim().toLowerCase(); 
+            Const sort = document.getElementById('sortSelect').value; 
+ 
+            Let list = PRODUCTS.filter(p => { 
+                Const matchCat = activeCategory === 'all' || p.category === activeCategory; 
+                Const matchText = p.title.toLowerCase().includes(query) || 
+p.desc.toLowerCase().includes(query); 
+                Return matchCat && matchText; 
+            }); 
+ 
+            If (sort === 'asc') list.sort((a, b) => a.price – b.price); 
+            If (sort === 'desc') list.sort((a, b) => b.price – a.price); 
+ 
+            Const grid = document.getElementById('catalogGrid'); 
+            Grid.innerHTML = list.length 
+                ? list.map(productCardHTML).join('') 
+                : '<p style=»color: var(--text-muted);»>По вашему запросу товаров не 
+найдено.</p>'; 
+        } 
+ 
+        renderCatalog(); 
+    </script> 
+</body> 
+</html> 
+ 
+ 
