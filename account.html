@@ -1,0 +1,181 @@
+<!DOCTYPE html> 
+<html lang=»ru»> 
+<head> 
+    <meta charset=»UTF-8»> 
+    <meta name=»viewport» content=»width=device-width, initial-scale=1.0»> 
+    <title>IRON FUEL — Личный кабинет</title> 
+    <link rel=»stylesheet» href=»style.css»> 
+</head> 
+<body> 
+    <header> 
+        <a href=»index.html» class=»logo»>IRON<span>FUEL</span></a> 
+        <nav> 
+            <a href=»index.html»>Главная</a> 
+            <a href=»catalog.html»>Каталог</a> 
+            <a href=»cart.html»>Корзина</a> 
+            <a href=»checkout.html»>Оплата</a> 
+            <a href=»account.html» class=»active»>Кабинет</a> 
+        </nav> 
+        <div class=»header-actions»> 
+            <a href=»account.html» class=»btn btn-outline» id=»authNavBtn»>Войти по 
+телефону</a> 
+            <a href=»cart.html» class=»btn»>Корзина <span class=»cart-badge» 
+id=»cartCount»>0</span></a> 
+        </div> 
+    </header> 
+ 
+    <div class=»page-header»> 
+        <div class=»page-header-inner»> 
+            <h1>Личный кабинет</h1> 
+            <p>Авторизация по номеру телефона и управление вашими заказами</p> 
+        </div> 
+    </div> 
+ 
+    <main class=»container»> 
+        <!—Блок входа → 
+        <div id=»loginCard» class=»panel-card» style=»max-width: 460px; margin: 0 auto;»> 
+            <div id=»stepPhone»> 
+                <h2 style=»margin-bottom: 10px;»>Вход по телефону</h2> 
+                <p style=»margin-bottom: 18px;»>Введите номер телефона, чтобы войти или 
+зарегистрировать аккаунт покупателя.</p> 
+                <div class=»form-group»> 
+                    <label>Номер телефона</label> 
+                    <input type=»tel» id=»phoneInput» class=»form-control» placeholder=»+7 (999) 
+000-00-00» maxlength=»18»> 
+                </div> 
+                <button class=»btn» style=»width: 100%; padding: 13px;» 
+onclick=»requestCode()»>Получить код подтверждения</button> 
+            </div> 
+ 
+            <div id=»stepCode» style=»display: none;»> 
+                <h2 style=»margin-bottom: 10px;»>Введите код из СМС</h2> 
+                <p style=»margin-bottom: 16px;»> 
+                    Отправили код на <strong id=»phonePreview» style=»color: 
+#ffffff;»></strong><br> 
+                    <span style=»color: var(--success); font-size: 12px;»>Демо-код для входа: 
+1234</span> 
+                </p> 
+                <div class=»form-group»> 
+                    <label>Код подтверждения</label> 
+                    <input type=»text» id=»codeInput» class=»form-control» placeholder=»1234» 
+maxlength=»4»> 
+                </div> 
+                <button class=»btn» style=»width: 100%; padding: 13px;» 
+onclick=»confirmCode()»>Войти в кабинет</button> 
+            </div> 
+        </div> 
+ 
+        <!—Блок профиля → 
+        <div id=»cabinetCard» style=»display: none;»> 
+            <div class=»two-col-layout»> 
+                <div class=»panel-card»> 
+                    <h3 style=»color: #ffffff; margin-bottom: 14px;»>Профиль покупателя</h3> 
+                    <p style=»margin-bottom: 8px;»>Телефон: <strong id=»userPhoneTitle» 
+style=»color: var(--accent);»></strong></p> 
+                    <p style=»margin-bottom: 20px;»>Статус: <strong style=»color: var(-
+success);»>Аккаунт подтверждён</strong></p> 
+                    <a href=»catalog.html» class=»btn» style=»width: 100%; margin-bottom: 
+10px;»>Перейти к покупкам</a> 
+                    <button class=»btn btn-outline» style=»width: 100%;» 
+onclick=»logoutUser()»>Выйти из аккаунта</button> 
+                </div> 
+ 
+                <div class=»panel-card»> 
+                    <h3 style=»color: #ffffff; margin-bottom: 16px;»>История заказов</h3> 
+                    <div id=»ordersList»></div> 
+                </div> 
+            </div> 
+        </div> 
+    </main> 
+ 
+    <footer> 
+        <p><strong>IRON FUEL — Интернет-магазин спортивного питания</strong></p> 
+        <p style=»margin-top: 6px;»>© 2026 IRON FUEL. Все права защищены.</p> 
+    </footer> 
+ 
+    <script src=»app.js»></script> 
+    <script> 
+        formatPhoneMask(document.getElementById('phoneInput')); 
+ 
+        function requestCode() { 
+            const phone = document.getElementById('phoneInput').value; 
+            if (phone.length < 16) { 
+                alert('Введите полный номер телефона'); 
+                return; 
+            } 
+            Document.getElementById('phonePreview').innerText = phone; 
+            Document.getElementById('stepPhone').style.display = 'none'; 
+            Document.getElementById('stepCode').style.display = 'block'; 
+        } 
+ 
+        Function confirmCode() { 
+            Const code = document.getElementById('codeInput').value.trim(); 
+            Const phone = document.getElementById('phonePreview').innerText; 
+ 
+            If (code !== '1234') { 
+                Alert('Неверный код. Используйте 1234'); 
+                Return; 
+            } 
+ 
+            Const users = JSON.parse(localStorage.getItem('ironfuel_users')) || {}; 
+            Const user = users[phone] || { phone: phone, orders: [] }; 
+            Users[phone] = user; 
+            localStorage.setItem('ironfuel_users', JSON.stringify(users)); 
+            localStorage.setItem('ironfuel_user', JSON.stringify(user)); 
+ 
+            updateHeaderUI(); 
+            renderAccountPage(); 
+            showToast('Добро пожаловать в личный кабинет'); 
+        } 
+ 
+        Function logoutUser() { 
+            localStorage.removeItem('ironfuel_user'); 
+            updateHeaderUI(); 
+            renderAccountPage(); 
+        } 
+ 
+        Function renderAccountPage() { 
+            Const user = getCurrentUser(); 
+            Const loginCard = document.getElementById('loginCard'); 
+            Const cabinetCard = document.getElementById('cabinetCard'); 
+ 
+            If (!user) { 
+                loginCard.style.display = 'block'; 
+                cabinetCard.style.display = 'none'; 
+                document.getElementById('stepPhone').style.display = 'block'; 
+                document.getElementById('stepCode').style.display = 'none'; 
+                return; 
+            } 
+ 
+            loginCard.style.display = 'none'; 
+            cabinetCard.style.display = 'block'; 
+            document.getElementById('userPhoneTitle').innerText = user.phone; 
+ 
+            const ordersList = document.getElementById('ordersList'); 
+            if (!user.orders || user.orders.length === 0) { 
+                ordersList.innerHTML = '<p style=»color: var(--text-muted);»>У вас пока нет 
+оформленных заказов.</p>'; 
+                return; 
+            } 
+ 
+            ordersList.innerHTML = user.orders.map(o => ` 
+                <div style=»border-bottom: 1px solid var(--border); padding: 14px 0;»> 
+                    <div style=»display: flex; justify-content: space-between; font-weight: 700; 
+margin-bottom: 4px;»> 
+                        <span>Заказ №${o.id} от ${o.date}</span> 
+                        <span style=»color: var(--accent);»>${o.total.toLocaleString('ru-RU')} ₽</span> 
+                    </div> 
+                    <div style=»font-size: 13px; color: var(--text-muted);»>Товаров: ${o.itemsCount} 
+шт. | Адрес: ${o.address}</div> 
+                    <div style=»font-size: 13px; color: var(--success); margin-top: 4px;»>Статус: 
+${o.status}</div> 
+                </div> 
+            `).join(''); 
+        } 
+ 
+        renderAccountPage(); 
+    </script> 
+</body> 
+</html> 
+ 
+ 
