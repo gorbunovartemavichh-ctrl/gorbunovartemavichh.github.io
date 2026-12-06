@@ -1,0 +1,148 @@
+<!DOCTYPE html> 
+<html lang=»ru»> 
+<head> 
+    <meta charset=»UTF-8»> 
+    <meta name=»viewport» content=»width=device-width, initial-scale=1.0»> 
+    <title>IRON FUEL — Корзина</title> 
+    <link rel=»stylesheet» href=»style.css»> 
+</head> 
+<body> 
+    <header> 
+        <a href=»index.html» class=»logo»>IRON<span>FUEL</span></a> 
+        <nav> 
+            <a href=»index.html»>Главная</a> 
+            <a href=»catalog.html»>Каталог</a> 
+            <a href=»cart.html» class=»active»>Корзина</a> 
+            <a href=»checkout.html»>Оплата</a> 
+            <a href=»account.html»>Кабинет</a> 
+        </nav> 
+        <div class=»header-actions»> 
+            <a href=»account.html» class=»btn btn-outline» id=»authNavBtn»>Войти по 
+телефону</a> 
+            <a href=»cart.html» class=»btn»>Корзина <span class=»cart-badge» 
+id=»cartCount»>0</span></a> 
+        </div> 
+    </header> 
+ 
+    <div class=»page-header»> 
+        <div class=»page-header-inner»> 
+            <h1>Ваша корзина</h1> 
+            <p>Проверьте состав заказа и количество упаковок перед переходом к 
+оплате</p> 
+        </div> 
+    </div> 
+ 
+    <main class=»container»> 
+        <div id=»emptyCartBox» class=»panel-card» style=»text-align: center; padding: 50px 
+20px; display: none;»> 
+            <h2 style=»margin-bottom: 10px;»>В корзине пока нет товаров</h2> 
+            <p style=»margin-bottom: 22px;»>Перейдите в каталог, чтобы выбрать протеин, 
+креатин или витамины.</p> 
+            <a href=»catalog.html» class=»btn»>Перейти в каталог</a> 
+        </div> 
+ 
+        <div class=»two-col-layout» id=»cartContent»> 
+            <div class=»panel-card» id=»cartList»></div> 
+ 
+            <div class=»panel-card»> 
+                <h3 style=»color: #ffffff; margin-bottom: 16px;»>Итог заказа</h3> 
+                <div style=»display: flex; justify-content: space-between; margin-bottom: 10px; 
+color: var(--text-muted);»> 
+                    <span>Количество товаров:</span> 
+                    <strong id=»summaryQty» style=»color: #ffffff;»>0 шт.</strong> 
+                </div> 
+                <div style=»display: flex; justify-content: space-between; margin-bottom: 18px; 
+padding-bottom: 16px; border-bottom: 1px solid var(--border); color: var(--text-muted);»> 
+                    <span>Доставка:</span> 
+                    <strong style=»color: var(--success);»>Бесплатно от 3 000 ₽</strong> 
+                </div> 
+                <div style=»display: flex; justify-content: space-between; font-size: 22px; font
+weight: 800; margin-bottom: 22px;»> 
+                    <span>К оплате:</span> 
+                    <span id=»summaryTotal» style=»color: var(--accent);»>0 ₽</span> 
+                </div> 
+                <a href=»checkout.html» class=»btn» style=»width: 100%; padding: 14px; margin
+bottom: 10px;»>Перейти на страницу оплаты</a> 
+                <button class=»btn btn-outline» style=»width: 100%;» 
+onclick=»clearCart()»>Очистить корзину</button> 
+            </div> 
+        </div> 
+    </main> 
+ 
+    <footer> 
+        <p><strong>IRON FUEL — Интернет-магазин спортивного питания</strong></p> 
+        <p style=»margin-top: 6px;»>© 2026 IRON FUEL. Все права защищены.</p> 
+    </footer> 
+ 
+    <script src=»app.js»></script> 
+    <script> 
+        Function updateQty(id, delta) { 
+            Let cart = getCart(); 
+            Const item = cart.find(i => i.id === id); 
+            If (!item) return; 
+            Item.qty += delta; 
+            If (item.qty <= 0) { 
+                Cart = cart.filter(i => i.id !== id); 
+            } 
+            saveCart(cart); 
+            renderCartPage(); 
+        } 
+ 
+        Function clearCart() { 
+            saveCart([]); 
+            renderCartPage(); 
+        } 
+ 
+        Function renderCartPage() { 
+            Const cart = getCart(); 
+            Const emptyBox = document.getElementById('emptyCartBox'); 
+            Const content = document.getElementById('cartContent'); 
+ 
+            If (cart.length === 0) { 
+                emptyBox.style.display = 'block'; 
+                content.style.display = 'none'; 
+                return; 
+            } 
+ 
+            emptyBox.style.display = 'none'; 
+            content.style.display = 'grid'; 
+ 
+            let total = 0; 
+            let totalQty = 0; 
+ 
+            document.getElementById('cartList').innerHTML = cart.map(item => { 
+                total += item.price * item.qty; 
+                totalQty += item.qty; 
+                return ` 
+                    <div class=»cart-row»> 
+                        <div class=»cart-row-left»> 
+                            <img src=»${item.img}» alt=»${item.title}»> 
+                            <div> 
+                                <h4 style=»font-size: 16px;»>${item.title}</h4> 
+                                <span style=»color: var(--text-muted); font-size: 
+13px;»>${item.price.toLocaleString('ru-RU')} ₽ за шт.</span> 
+                            </div> 
+                        </div> 
+                        <div class=»qty-controls»> 
+                            <button class=»qty-btn» onclick=»updateQty(${item.id}, -1)»>-</button> 
+                            <span style=»min-width: 24px; text-align: center; font-weight: 
+700;»>${item.qty}</span> 
+                            <button class=»qty-btn» onclick=»updateQty(${item.id}, 1)»>+</button> 
+                            <strong style=»min-width: 90px; text-align: right;»>${(item.price * 
+item.qty).toLocaleString('ru-RU')} ₽</strong> 
+                        </div> 
+                    </div> 
+                `; 
+            }).join(''); 
+ 
+            Document.getElementById('summaryQty').innerText = totalQty + ' шт.'; 
+            Document.getElementById('summaryTotal').innerText = total.toLocaleString('ru-RU') 
++ ' ₽'; 
+        } 
+ 
+        renderCartPage(); 
+    </script> 
+</body> 
+</html> 
+ 
+ 
